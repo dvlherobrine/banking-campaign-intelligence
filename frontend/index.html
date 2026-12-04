@@ -10,17 +10,12 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- Ambient background glow elements -->
-  <div class="ambient-glow glow-top-left"></div>
-  <div class="ambient-glow glow-top-right"></div>
-  <div class="ambient-glow glow-center"></div>
-
   <!-- Top Navigation Header -->
   <header class="top-nav">
     <div class="nav-wrapper">
       <div class="brand-group">
         <div class="brand-icon-box">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M3 21h18"/>
             <path d="M3 10h18"/>
             <path d="M5 10v11"/>
@@ -42,7 +37,7 @@
           <span class="status-text" id="statusText">API Connected</span>
         </div>
         <div class="threshold-badge" id="thresholdBadge">
-          Threshold: <span id="thresholdVal">19.95%</span>
+          Threshold: <span id="thresholdVal">45.70%</span>
         </div>
         <button class="settings-btn" id="settingsBtn" title="API & System Settings">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -59,86 +54,72 @@
     
     <!-- Hero Banner Section -->
     <section class="hero-banner">
-      <!-- 3D Vector Bank & Growth Illustration -->
+      <!-- Warm Earthy Vector Bank & Growth Illustration -->
       <div class="hero-illustration">
         <svg class="bank-vector-svg" viewBox="0 0 220 160" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="bankGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#93c5fd"/>
-              <stop offset="50%" stop-color="#60a5fa"/>
-              <stop offset="100%" stop-color="#2563eb"/>
+              <stop offset="0%" stop-color="#B99A70"/>
+              <stop offset="100%" stop-color="#674832"/>
             </linearGradient>
             <linearGradient id="roofGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#bfdbfe"/>
-              <stop offset="100%" stop-color="#3b82f6"/>
+              <stop offset="0%" stop-color="#8C6B52"/>
+              <stop offset="100%" stop-color="#674832"/>
             </linearGradient>
             <linearGradient id="arrowGrad" x1="0%" y1="100%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#0284c7"/>
-              <stop offset="50%" stop-color="#38bdf8"/>
-              <stop offset="100%" stop-color="#38bdf8"/>
+              <stop offset="0%" stop-color="#A65330"/>
+              <stop offset="100%" stop-color="#B96D48"/>
             </linearGradient>
             <linearGradient id="barGrad1" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#38bdf8"/>
-              <stop offset="100%" stop-color="#1e3a8a"/>
+              <stop offset="0%" stop-color="#B99A70"/>
+              <stop offset="100%" stop-color="#8B6E4E"/>
             </linearGradient>
             <linearGradient id="barGrad2" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#60a5fa"/>
-              <stop offset="100%" stop-color="#1d4ed8"/>
+              <stop offset="0%" stop-color="#B96D48"/>
+              <stop offset="100%" stop-color="#854B2E"/>
             </linearGradient>
             <linearGradient id="barGrad3" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#93c5fd"/>
-              <stop offset="100%" stop-color="#2563eb"/>
+              <stop offset="0%" stop-color="#A65330"/>
+              <stop offset="100%" stop-color="#674832"/>
             </linearGradient>
-            <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
-              <feGaussianBlur stdDeviation="8" result="blur"/>
-              <feComposite in="SourceGraphic" in2="blur" operator="over"/>
-            </filter>
-            <filter id="badgeGlow" x="-30%" y="-30%" width="160%" height="160%">
-              <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1d4ed8" flood-opacity="0.6"/>
-            </filter>
           </defs>
 
-          <!-- Ambient soft light circle behind bank -->
-          <circle cx="100" cy="80" r="55" fill="#3b82f6" fill-opacity="0.18" filter="url(#softGlow)"/>
+          <!-- Warm subtle neutral circle behind bank -->
+          <circle cx="100" cy="84" r="54" fill="#E5E1DC"/>
 
-          <!-- 3D Bar Charts -->
+          <!-- Bar Charts -->
           <rect x="148" y="85" width="14" height="45" rx="3" fill="url(#barGrad1)"/>
           <rect x="168" y="65" width="14" height="65" rx="3" fill="url(#barGrad2)"/>
           <rect x="188" y="42" width="14" height="88" rx="3" fill="url(#barGrad3)"/>
 
           <!-- Curved Arrow Rising -->
-          <path d="M 60 120 C 105 110, 145 75, 195 32" stroke="url(#arrowGrad)" stroke-width="5" stroke-linecap="round" fill="none"/>
-          <polygon points="192,24 205,30 198,42" fill="#38bdf8"/>
+          <path d="M 60 120 C 105 110, 145 75, 195 32" stroke="url(#arrowGrad)" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+          <polygon points="192,24 205,30 198,42" fill="#A65330"/>
 
           <!-- Bank Building Platform / Base Steps -->
-          <path d="M 22 134 L 132 134 L 128 140 L 26 140 Z" fill="#1e3a8a"/>
-          <rect x="25" y="128" width="104" height="6" rx="1.5" fill="#3b82f6"/>
-          <rect x="30" y="123" width="94" height="5" rx="1" fill="#60a5fa"/>
+          <path d="M 22 134 L 132 134 L 128 140 L 26 140 Z" fill="#674832"/>
+          <rect x="25" y="128" width="104" height="6" rx="1.5" fill="#8B6E4E"/>
+          <rect x="30" y="123" width="94" height="5" rx="1" fill="#B99A70"/>
 
           <!-- 4 Classical Pillars -->
-          <!-- Pillar 1 -->
           <rect x="36" y="72" width="12" height="51" rx="2" fill="url(#bankGrad)"/>
-          <!-- Pillar 2 -->
           <rect x="58" y="72" width="12" height="51" rx="2" fill="url(#bankGrad)"/>
-          <!-- Pillar 3 -->
           <rect x="84" y="72" width="12" height="51" rx="2" fill="url(#bankGrad)"/>
-          <!-- Pillar 4 -->
           <rect x="106" y="72" width="12" height="51" rx="2" fill="url(#bankGrad)"/>
 
           <!-- Entablature / Architrave over pillars -->
-          <rect x="31" y="66" width="92" height="6" rx="1.5" fill="#93c5fd"/>
+          <rect x="31" y="66" width="92" height="6" rx="1.5" fill="#B99A70"/>
 
           <!-- Triangular Pediment Roof -->
           <polygon points="77,34 26,66 128,66" fill="url(#roofGrad)"/>
-          <polygon points="77,41 38,64 116,64" fill="#1e40af" fill-opacity="0.35"/>
-          <circle cx="77" cy="54" r="4.5" fill="#dbeafe"/>
+          <polygon points="77,41 38,64 116,64" fill="#F2EFEB" fill-opacity="0.22"/>
+          <circle cx="77" cy="54" r="4.5" fill="#F2EFEB"/>
 
-          <!-- Floating Customer Team Badge -->
-          <g filter="url(#badgeGlow)">
-            <circle cx="120" cy="120" r="18" fill="url(#bankGrad)"/>
-            <circle cx="120" cy="120" r="17" stroke="#ffffff" stroke-width="1.5" stroke-opacity="0.4"/>
-            <!-- 3 Users icon -->
-            <path d="M120 118a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-4.5 9c0-2.5 3-3.8 4.5-3.8s4.5 1.3 4.5 3.8h-9zm-4.5-9a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zm-3 8.5c0-1.8 2-2.8 3.5-3.1v1.1c-1 0-2.3.8-2.3 2h-1.2zm15-8.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zm.7 6.5c1.5.3 3.5 1.3 3.5 3.1h-1.2c0-1.2-1.3-2-2.3-2v-1.1z" fill="#ffffff"/>
+          <!-- Customer Team Badge -->
+          <g>
+            <circle cx="120" cy="120" r="17" fill="#A65330"/>
+            <circle cx="120" cy="120" r="16" stroke="#FAF8F5" stroke-width="1.5" stroke-opacity="0.6"/>
+            <path d="M120 118a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-4.5 9c0-2.5 3-3.8 4.5-3.8s4.5 1.3 4.5 3.8h-9zm-4.5-9a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zm-3 8.5c0-1.8 2-2.8 3.5-3.1v1.1c-1 0-2.3.8-2.3 2h-1.2zm15-8.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zm.7 6.5c1.5.3 3.5 1.3 3.5 3.1h-1.2c0-1.2-1.3-2-2.3-2v-1.1z" fill="#FAF8F5"/>
           </g>
         </svg>
       </div>
@@ -159,7 +140,7 @@
         <!-- Metric Card 1: Production Model -->
         <div class="metric-card">
           <div class="metric-icon-box icon-box-blue">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M3 3v18h18"/>
               <path d="M18 17l-5-5-3 3-4-4"/>
             </svg>
@@ -173,26 +154,28 @@
         <!-- Metric Card 2: Optimal Threshold -->
         <div class="metric-card">
           <div class="metric-icon-box icon-box-purple">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="10"/>
               <circle cx="12" cy="12" r="6"/>
               <circle cx="12" cy="12" r="2"/>
             </svg>
           </div>
           <span class="metric-label">Optimal Threshold</span>
-          <div class="metric-val text-purple" id="heroThresholdVal">19.95%</div>
+          <div class="metric-val text-purple" id="heroThresholdVal">45.70%</div>
         </div>
 
-        <!-- Metric Card 3: Lead Recall Gain -->
+        <!-- Metric Card 3: Feature Schema -->
         <div class="metric-card">
           <div class="metric-icon-box icon-box-green">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
-              <polyline points="17 6 23 6 23 12"/>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1"/>
+              <rect x="14" y="3" width="7" height="7" rx="1"/>
+              <rect x="3" y="14" width="7" height="7" rx="1"/>
+              <rect x="14" y="14" width="7" height="7" rx="1"/>
             </svg>
           </div>
-          <span class="metric-label">Lead Recall Gain</span>
-          <div class="metric-val text-green">+153% vs 0.50</div>
+          <span class="metric-label">Feature Schema</span>
+          <div class="metric-val text-green">19 Inputs</div>
         </div>
       </div>
     </section>
@@ -224,6 +207,16 @@
           <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
         </svg>
         <span>Saved Records (MySQL)</span>
+      </button>
+
+      <button class="nav-tab-btn" id="tabAnalyticsBtn" data-target="analyticsTab">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 3v18h18"/>
+          <rect x="7" y="10" width="3" height="7" rx="1"/>
+          <rect x="12" y="6" width="3" height="11" rx="1"/>
+          <rect x="17" y="13" width="3" height="4" rx="1"/>
+        </svg>
+        <span>Campaign Analytics</span>
       </button>
     </div>
 
@@ -556,7 +549,6 @@
             <!-- Submit Run Prediction Button -->
             <div class="form-action-row">
               <button type="submit" class="btn-run-prediction" id="btnRunPrediction">
-                <span class="btn-glow-sparkle">✨</span>
                 <span class="btn-main-text">Run Prediction</span>
                 <span class="btn-arrow">&gt;</span>
               </button>
@@ -585,16 +577,15 @@
             <div class="gauge-container">
               <svg class="gauge-svg" viewBox="0 0 260 150">
                 <defs>
-                  <!-- Gradient for High Propensity (Green to Cyan to Blue) -->
+                  <!-- Copper Gradient for High Propensity -->
                   <linearGradient id="gaugeGreenGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="#10b981"/>
-                    <stop offset="55%" stop-color="#06b6d4"/>
-                    <stop offset="100%" stop-color="#38bdf8"/>
+                    <stop offset="0%" stop-color="#A65330"/>
+                    <stop offset="100%" stop-color="#B96D48"/>
                   </linearGradient>
-                  <!-- Gradient for Low Propensity (Amber to Red) -->
+                  <!-- Muted Sand & Brown Gradient for Low Propensity -->
                   <linearGradient id="gaugeAmberGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="#f59e0b"/>
-                    <stop offset="100%" stop-color="#ef4444"/>
+                    <stop offset="0%" stop-color="#B99A70"/>
+                    <stop offset="100%" stop-color="#674832"/>
                   </linearGradient>
                 </defs>
 
@@ -629,12 +620,11 @@
             </div>
           </div>
 
-          <!-- Decorative Wave Graphic at Bottom Right -->
+          <!-- Subtle Warm Wave Graphic at Bottom Right -->
           <div class="bottom-wave-graphic">
             <svg viewBox="0 0 240 60" fill="none" preserveAspectRatio="none">
-              <path d="M0 35 C 40 20, 80 50, 120 30 C 160 10, 200 45, 240 25" stroke="#38bdf8" stroke-width="1.5" stroke-opacity="0.25"/>
-              <path d="M0 45 C 50 30, 90 55, 140 38 C 180 20, 210 50, 240 35" stroke="#818cf8" stroke-width="1.2" stroke-opacity="0.2"/>
-              <path d="M0 55 C 60 40, 110 58, 160 45 C 200 35, 220 52, 240 45" stroke="#60a5fa" stroke-width="1" stroke-opacity="0.15"/>
+              <path d="M0 35 C 40 20, 80 50, 120 30 C 160 10, 200 45, 240 25" stroke="#B99A70" stroke-width="1.2" stroke-opacity="0.3"/>
+              <path d="M0 45 C 50 30, 90 55, 140 38 C 180 20, 210 50, 240 35" stroke="#C9C2BA" stroke-width="1" stroke-opacity="0.4"/>
             </svg>
           </div>
 
@@ -665,7 +655,7 @@
             <!-- Dropzone -->
             <div class="dropzone-box" id="csvDropzone">
               <input type="file" id="bulkFileInput" accept=".csv" class="hidden-file-input">
-              <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="1.5">
+              <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#674832" stroke-width="1.5">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
                 <polyline points="17 8 12 3 7 8"/>
                 <line x1="12" y1="3" x2="12" y2="15"/>
@@ -684,7 +674,6 @@
             <div class="capacity-box">
               <div class="bulk-button-stack" style="margin-top:0;">
                 <button type="button" class="btn-run-prediction" id="btnScoreAll">
-                  <span>&#10024;</span>
                   <span>Score &amp; Analyze All Leads</span>
                 </button>
               </div>
@@ -878,6 +867,101 @@
       </div>
     </div>
 
+    <!-- TAB 4: Campaign Analytics -->
+    <div class="tab-view" id="analyticsTab">
+      <div class="analytics-layout">
+        <div class="glass-panel analytics-panel">
+          <div class="db-header-row">
+            <div class="panel-top-bar" style="margin-bottom:0;">
+              <div class="panel-avatar-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 3v18h18"/>
+                  <path d="M18 17l-5-5-3 3-4-4"/>
+                </svg>
+              </div>
+              <div class="panel-header-copy">
+                <h3 class="panel-main-title">Campaign Analytics &amp; Model Insights</h3>
+                <p class="panel-main-subtitle">Aggregated conversion performance, seasonal outreach trends, and score calibration from MySQL.</p>
+              </div>
+            </div>
+
+            <div class="db-header-actions">
+              <span class="db-conn-badge" id="analyticsRecordBadge">Loading Analytics…</span>
+              <button type="button" class="btn-refresh-db" id="btnRefreshAnalytics">Refresh</button>
+            </div>
+          </div>
+
+          <div class="db-offline-banner hidden" id="analyticsOfflineBanner">
+            MySQL analytics are currently unavailable. Ensure MySQL80 is running and seeded to inspect campaign aggregations.
+          </div>
+
+          <!-- Wide Top Chart Card -->
+          <div class="analytics-card analytics-card-wide">
+            <div class="analytics-card-header">
+              <div>
+                <h4 class="analytics-card-title">Monthly Call Volume vs. Conversion Rate</h4>
+                <p class="analytics-card-sub">Outreach volume across calendar months (Mar–Dec) compared against conversion &amp; prioritization rates (%)</p>
+              </div>
+              <div class="analytics-card-controls">
+                <span class="analytics-chip" id="analyticsBestMonthChip">Peak Rate: —</span>
+                <div class="chart-type-toggle" id="monthlyChartToggle" role="group" aria-label="Monthly chart type">
+                  <button type="button" class="chart-toggle-btn active" data-chart="monthly" data-type="combo">Combo</button>
+                  <button type="button" class="chart-toggle-btn" data-chart="monthly" data-type="line">Line</button>
+                  <button type="button" class="chart-toggle-btn" data-chart="monthly" data-type="bar">Bar</button>
+                </div>
+              </div>
+            </div>
+            <div class="analytics-chart-wrap analytics-chart-wrap-tall">
+              <canvas id="analyticsMonthlyChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Two Balanced Side-by-Side Cards Below -->
+          <div class="analytics-subgrid">
+            <div class="analytics-card">
+              <div class="analytics-card-header">
+                <div>
+                  <h4 class="analytics-card-title">Impact of Previous Campaign Outcome</h4>
+                  <p class="analytics-card-sub">Conversion &amp; prioritization lift across prior campaign contact history</p>
+                </div>
+                <div class="analytics-card-controls">
+                  <span class="analytics-chip" id="analyticsPoutcomeChip">3 Segments</span>
+                  <div class="chart-type-toggle" id="poutcomeChartToggle" role="group" aria-label="Previous outcome chart type">
+                    <button type="button" class="chart-toggle-btn active" data-chart="poutcome" data-type="doughnut">Doughnut</button>
+                    <button type="button" class="chart-toggle-btn" data-chart="poutcome" data-type="bar">Bar</button>
+                    <button type="button" class="chart-toggle-btn" data-chart="poutcome" data-type="polarArea">Polar Area</button>
+                  </div>
+                </div>
+              </div>
+              <div class="analytics-chart-wrap">
+                <canvas id="analyticsPoutcomeChart"></canvas>
+              </div>
+            </div>
+
+            <div class="analytics-card">
+              <div class="analytics-card-header">
+                <div>
+                  <h4 class="analytics-card-title">Model Score Distribution vs. Decision Threshold</h4>
+                  <p class="analytics-card-sub">Customer probability histogram across 10% bins relative to calibrated cutoff</p>
+                </div>
+                <div class="analytics-card-controls">
+                  <span class="analytics-chip analytics-chip-copper" id="analyticsThresholdChip">Cutoff: 45.70%</span>
+                  <div class="chart-type-toggle" id="scoreDistChartToggle" role="group" aria-label="Score distribution chart type">
+                    <button type="button" class="chart-toggle-btn active" data-chart="scoreDist" data-type="bar">Bar</button>
+                    <button type="button" class="chart-toggle-btn" data-chart="scoreDist" data-type="line">Line</button>
+                    <button type="button" class="chart-toggle-btn" data-chart="scoreDist" data-type="area">Area</button>
+                  </div>
+                </div>
+              </div>
+              <div class="analytics-chart-wrap">
+                <canvas id="analyticsScoreDistChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
   </main>
 
   <!-- Settings Modal (Gear Icon) -->
@@ -903,7 +987,7 @@
           </div>
           <div class="meta-row">
             <span>Calibrated Threshold:</span>
-            <strong id="metaThreshold">0.19946 (19.95%)</strong>
+            <strong id="metaThreshold">0.45695 (45.70%)</strong>
           </div>
           <div class="meta-row">
             <span>Feature Dimension:</span>
@@ -920,6 +1004,7 @@
   <!-- Notification Toasts Container -->
   <div class="toast-stack" id="toastStack"></div>
 
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

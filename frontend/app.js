@@ -8,7 +8,7 @@ let API_BASE = (window.location.origin && window.location.origin.startsWith("htt
   ? ""
   : "http://127.0.0.1:8000";
 
-let optimalThreshold = 0.19946; // 19.95% calibrated cutoff
+let optimalThreshold = 0.45695; // 45.70% calibrated cutoff
 const ARC_TOTAL_LENGTH = 298.45; // Semi-circle circumference for R=95
 
 // DOM Elements
@@ -74,9 +74,11 @@ const alertDesc = document.getElementById("alertDesc");
 const tabSingleBtn = document.getElementById("tabSingleBtn");
 const tabBulkBtn = document.getElementById("tabBulkBtn");
 const tabDbBtn = document.getElementById("tabDbBtn");
+const tabAnalyticsBtn = document.getElementById("tabAnalyticsBtn");
 const singleTab = document.getElementById("singleTab");
 const bulkTab = document.getElementById("bulkTab");
 const dbTab = document.getElementById("dbTab");
+const analyticsTab = document.getElementById("analyticsTab");
 
 // Bulk Scoring
 const csvDropzone = document.getElementById("csvDropzone");
@@ -204,6 +206,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initDrawer();
   initBulkScoring();
   initDatabaseTab();
+  initAnalyticsTab();
   initSettingsModal();
 
   // Initial Page Load (Idle State): 0% arc, --%, Ready to Score, Awaiting Customer Inputs
@@ -242,7 +245,7 @@ async function initHealthCheck() {
 function markApiOffline() {
   apiStatusPill.classList.add("offline");
   statusText.textContent = "API Offline";
-  thresholdVal.textContent = "19.95%";
+  thresholdVal.textContent = "45.70%";
 }
 
 /* ==========================================================================
@@ -252,17 +255,26 @@ function initTabs() {
   tabSingleBtn.addEventListener("click", () => switchTab("single"));
   tabBulkBtn.addEventListener("click", () => switchTab("bulk"));
   tabDbBtn.addEventListener("click", () => switchTab("db"));
+  if (tabAnalyticsBtn) {
+    tabAnalyticsBtn.addEventListener("click", () => switchTab("analytics"));
+  }
 }
 
 function switchTab(target) {
   tabSingleBtn.classList.toggle("active", target === "single");
   tabBulkBtn.classList.toggle("active", target === "bulk");
   tabDbBtn.classList.toggle("active", target === "db");
+  if (tabAnalyticsBtn) tabAnalyticsBtn.classList.toggle("active", target === "analytics");
+
   singleTab.classList.toggle("active", target === "single");
   bulkTab.classList.toggle("active", target === "bulk");
   dbTab.classList.toggle("active", target === "db");
+  if (analyticsTab) analyticsTab.classList.toggle("active", target === "analytics");
+
   if (target === "db") {
     loadDatabaseTab();
+  } else if (target === "analytics") {
+    loadAnalyticsTab();
   }
 }
 
@@ -387,6 +399,7 @@ function initSinglePrediction() {
 
       renderGauge(probPct, isPositive);
       updateAlertCard(result);
+      analyticsNeedsRefresh = true;
       loadDatabaseTab();
       showToast("Prediction generated successfully!", "success");
 
@@ -680,6 +693,7 @@ function initBulkScoring() {
       document.getElementById("filterPriorityOnlyBtn").classList.remove("active");
 
       renderResultsTable();
+      analyticsNeedsRefresh = true;
       loadDatabaseTab();
 
       showToast(`Scored ${data.summary.total_scored} leads successfully!`, "success");
@@ -689,7 +703,7 @@ function initBulkScoring() {
       showToast(`Error: ${err.message}`, "error");
     } finally {
       btnScoreAll.disabled = false;
-      btnScoreAll.innerHTML = "<span>✨</span><span>Score &amp; Analyze All Leads</span>";
+      btnScoreAll.innerHTML = "<span>Score &amp; Analyze All Leads</span>";
     }
   });
 
@@ -976,7 +990,7 @@ async function loadDatabaseTab() {
 
     if (!items.length) {
       const tr = document.createElement("tr");
-      tr.innerHTML = `<td colspan="10" style="text-align:center;color:#64748b;padding:1.5rem;">${
+      tr.innerHTML = `<td colspan="10" style="text-align:center;color:#716B64;padding:1.5rem;">${
         isConnected ? "No records match the current filters." : "Database unavailable."
       }</td>`;
       tbody.appendChild(tr);
@@ -1010,7 +1024,7 @@ async function loadDatabaseTab() {
             </span>
           </td>
           <td style="text-transform:uppercase">${actualText}</td>
-          <td style="color:#94a3b8;font-size:0.75rem">${escapeHtml(createdText)}</td>
+          <td style="color:#716B64;font-size:0.75rem">${escapeHtml(createdText)}</td>
         `;
         tbody.appendChild(tr);
       });
@@ -1032,6 +1046,533 @@ async function loadDatabaseTab() {
     connBadge.classList.add("offline");
     offlineBanner.classList.remove("hidden");
   }
+}
+
+/* ==========================================================================
+   6C. CAMPAIGN ANALYTICS TAB (CHART.JS + GET /api/analytics)
+   ========================================================================== */
+let analyticsLoadedOnce = false;
+let analyticsNeedsRefresh = true;
+let cachedAnalyticsData = null;
+let monthlyChartInst = null;
+let poutcomeChartInst = null;
+let scoreDistChartInst = null;
+
+const analyticsChartTypes = {
+  monthly: "combo",
+  poutcome: "doughnut",
+  scoreDist: "bar",
+};
+
+const ANALYTICS_TOOLTIP_STYLE = {
+  backgroundColor: "#2C2A29",
+  titleColor: "#FAF8F5",
+  bodyColor: "#F2EFEB",
+  borderColor: "#674832",
+  borderWidth: 1,
+  padding: 10,
+  cornerRadius: 8,
+};
+
+function initAnalyticsTab() {
+  const refreshBtn = document.getElementById("btnRefreshAnalytics");
+  if (refreshBtn) {
+    refreshBtn.addEventListener("click", () => loadAnalyticsTab({ force: true }));
+  }
+
+  analyticsTab.addEventListener("click", (e) => {
+    const btn = e.target.closest(".chart-toggle-btn");
+    if (!btn) return;
+    const chartKey = btn.dataset.chart;
+    const nextType = btn.dataset.type;
+    if (!chartKey || !nextType || analyticsChartTypes[chartKey] === nextType) return;
+
+    analyticsChartTypes[chartKey] = nextType;
+    const group = btn.closest(".chart-type-toggle");
+    if (group) {
+      group.querySelectorAll(".chart-toggle-btn").forEach((b) => {
+        b.classList.toggle("active", b === btn);
+      });
+    }
+
+    if (!cachedAnalyticsData) return;
+    if (chartKey === "monthly") renderMonthlyChart(cachedAnalyticsData);
+    else if (chartKey === "poutcome") renderPoutcomeChart(cachedAnalyticsData);
+    else if (chartKey === "scoreDist") renderScoreDistChart(cachedAnalyticsData);
+  });
+}
+
+async function loadAnalyticsTab({ force = false } = {}) {
+  if (!analyticsTab) return;
+  if (analyticsLoadedOnce && !analyticsNeedsRefresh && !force) return;
+
+  const badge = document.getElementById("analyticsRecordBadge");
+  const offlineBanner = document.getElementById("analyticsOfflineBanner");
+  badge.textContent = "Loading Analytics…";
+
+  try {
+    const res = await fetch(`${API_BASE}/api/analytics`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+
+    if (!data.db_connected) {
+      throw new Error(data.error || "MySQL offline");
+    }
+
+    cachedAnalyticsData = data;
+    analyticsLoadedOnce = true;
+    analyticsNeedsRefresh = false;
+
+    badge.textContent = `${(data.total_records || 0).toLocaleString()} MySQL Records`;
+    badge.classList.add("online");
+    badge.classList.remove("offline");
+    offlineBanner.classList.add("hidden");
+
+    const threshPct = ((data.threshold || optimalThreshold) * 100).toFixed(2);
+    document.getElementById("analyticsThresholdChip").textContent = `Cutoff: ${threshPct}%`;
+
+    renderAnalyticsCharts(cachedAnalyticsData);
+  } catch (err) {
+    console.warn("Failed to load Campaign Analytics:", err);
+    badge.textContent = "Analytics Offline";
+    badge.classList.remove("online");
+    badge.classList.add("offline");
+    offlineBanner.classList.remove("hidden");
+  }
+}
+
+function renderAnalyticsCharts(data) {
+  if (typeof window.Chart !== "function" || !data) return;
+  renderMonthlyChart(data);
+  renderPoutcomeChart(data);
+  renderScoreDistChart(data);
+}
+
+function renderMonthlyChart(data) {
+  if (typeof window.Chart !== "function") return;
+  const byMonth = Array.isArray(data.by_month) ? data.by_month : [];
+  const bestMonth = byMonth.reduce(
+    (best, cur) => (cur.prioritize_rate_pct > (best?.prioritize_rate_pct ?? -1) ? cur : best),
+    null
+  );
+  if (bestMonth) {
+    document.getElementById("analyticsBestMonthChip").textContent =
+      `Peak Rate: ${bestMonth.label} (${bestMonth.prioritize_rate_pct.toFixed(1)}%)`;
+  }
+
+  const mode = analyticsChartTypes.monthly || "combo";
+  const canvas = document.getElementById("analyticsMonthlyChart");
+  if (monthlyChartInst) {
+    monthlyChartInst.destroy();
+    monthlyChartInst = null;
+  }
+
+  let datasets;
+  if (mode === "line") {
+    datasets = [
+      {
+        type: "line",
+        label: "Total Calls / Contacts",
+        data: byMonth.map((m) => m.total_contacts),
+        borderColor: "#B99A70",
+        backgroundColor: "rgba(185, 154, 112, 0.2)",
+        pointBackgroundColor: "#B99A70",
+        pointBorderColor: "#FAF8F5",
+        pointBorderWidth: 1.5,
+        pointRadius: 4,
+        borderWidth: 2,
+        tension: 0.3,
+        fill: true,
+        yAxisID: "yVolume",
+      },
+      {
+        type: "line",
+        label: "Prioritization Rate (%)",
+        data: byMonth.map((m) => m.prioritize_rate_pct),
+        borderColor: "#B85D3B",
+        backgroundColor: "rgba(184, 93, 59, 0.14)",
+        pointBackgroundColor: "#B85D3B",
+        pointBorderColor: "#FAF8F5",
+        pointBorderWidth: 2,
+        pointRadius: 4.5,
+        borderWidth: 2.5,
+        tension: 0.3,
+        yAxisID: "yRate",
+      },
+      {
+        type: "line",
+        label: "Historical Conversion Rate (%)",
+        data: byMonth.map((m) => m.conversion_rate_pct),
+        borderColor: "#2C2A29",
+        borderDash: [5, 4],
+        pointBackgroundColor: "#2C2A29",
+        pointRadius: 3.5,
+        borderWidth: 2,
+        tension: 0.3,
+        yAxisID: "yRate",
+      },
+    ];
+  } else if (mode === "bar") {
+    datasets = [
+      {
+        type: "bar",
+        label: "Total Calls / Contacts",
+        data: byMonth.map((m) => m.total_contacts),
+        backgroundColor: "rgba(185, 154, 112, 0.65)",
+        borderColor: "#B99A70",
+        borderWidth: 1,
+        borderRadius: 5,
+        yAxisID: "yVolume",
+      },
+      {
+        type: "bar",
+        label: "Prioritization Rate (%)",
+        data: byMonth.map((m) => m.prioritize_rate_pct),
+        backgroundColor: "#B85D3B",
+        borderRadius: 5,
+        yAxisID: "yRate",
+      },
+      {
+        type: "bar",
+        label: "Historical Conversion Rate (%)",
+        data: byMonth.map((m) => m.conversion_rate_pct),
+        backgroundColor: "#2C2A29",
+        borderRadius: 5,
+        yAxisID: "yRate",
+      },
+    ];
+  } else {
+    datasets = [
+      {
+        type: "bar",
+        label: "Total Calls / Contacts",
+        data: byMonth.map((m) => m.total_contacts),
+        backgroundColor: "rgba(185, 154, 112, 0.55)",
+        borderColor: "#B99A70",
+        borderWidth: 1,
+        borderRadius: 6,
+        yAxisID: "yVolume",
+        order: 2,
+      },
+      {
+        type: "line",
+        label: "Prioritization Rate (%)",
+        data: byMonth.map((m) => m.prioritize_rate_pct),
+        borderColor: "#B85D3B",
+        backgroundColor: "rgba(184, 93, 59, 0.14)",
+        pointBackgroundColor: "#B85D3B",
+        pointBorderColor: "#FAF8F5",
+        pointBorderWidth: 2,
+        pointRadius: 4.5,
+        borderWidth: 2.5,
+        tension: 0.25,
+        yAxisID: "yRate",
+        order: 1,
+      },
+      {
+        type: "line",
+        label: "Historical Conversion Rate (%)",
+        data: byMonth.map((m) => m.conversion_rate_pct),
+        borderColor: "#2C2A29",
+        borderDash: [5, 4],
+        pointBackgroundColor: "#2C2A29",
+        pointRadius: 3.5,
+        borderWidth: 2,
+        tension: 0.25,
+        yAxisID: "yRate",
+        order: 0,
+      },
+    ];
+  }
+
+  monthlyChartInst = new window.Chart(canvas.getContext("2d"), {
+    data: {
+      labels: byMonth.map((m) => m.label),
+      datasets,
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { mode: "index", intersect: false },
+      plugins: {
+        legend: {
+          labels: { color: "#2C2A29", font: { family: "Plus Jakarta Sans", size: 11, weight: "600" }, boxWidth: 12 },
+        },
+        tooltip: {
+          ...ANALYTICS_TOOLTIP_STYLE,
+          callbacks: {
+            label: (ctx) => {
+              if (ctx.datasetIndex === 0) return `Total Contacts: ${Number(ctx.parsed.y).toLocaleString()}`;
+              return `${ctx.dataset.label}: ${Number(ctx.parsed.y).toFixed(2)}%`;
+            },
+          },
+        },
+      },
+      scales: {
+        x: {
+          ticks: { color: "#2C2A29", font: { family: "Plus Jakarta Sans", size: 11, weight: "600" } },
+          grid: { display: false },
+        },
+        yVolume: {
+          type: "linear",
+          position: "left",
+          beginAtZero: true,
+          title: { display: true, text: "Call Volume", color: "#716B64", font: { size: 11, weight: "600" } },
+          ticks: { color: "#716B64", font: { family: "JetBrains Mono", size: 10 } },
+          grid: { color: "#DCD5CD" },
+        },
+        yRate: {
+          type: "linear",
+          position: "right",
+          beginAtZero: true,
+          max: 100,
+          title: { display: true, text: "Rate (%)", color: "#B85D3B", font: { size: 11, weight: "600" } },
+          ticks: {
+            color: "#B85D3B",
+            font: { family: "JetBrains Mono", size: 10 },
+            callback: (v) => `${v}%`,
+          },
+          grid: { drawOnChartArea: false },
+        },
+      },
+    },
+  });
+}
+
+function renderPoutcomeChart(data) {
+  if (typeof window.Chart !== "function") return;
+  const byPout = Array.isArray(data.by_poutcome) ? data.by_poutcome : [];
+  const mode = analyticsChartTypes.poutcome || "doughnut";
+  const canvas = document.getElementById("analyticsPoutcomeChart");
+  if (poutcomeChartInst) {
+    poutcomeChartInst.destroy();
+    poutcomeChartInst = null;
+  }
+
+  const warmColors = ["#B85D3B", "#674832", "#B99A70"];
+  const warmRadialColors = ["rgba(184, 93, 59, 0.86)", "rgba(103, 72, 50, 0.82)", "rgba(185, 154, 112, 0.82)"];
+
+  if (mode === "bar") {
+    poutcomeChartInst = new window.Chart(canvas.getContext("2d"), {
+      type: "bar",
+      data: {
+        labels: byPout.map((p) => p.label),
+        datasets: [
+          {
+            label: "Prioritization Rate (%)",
+            data: byPout.map((p) => p.prioritize_rate_pct),
+            backgroundColor: warmColors,
+            borderRadius: 6,
+          },
+          {
+            label: "Historical Conversion Rate (%)",
+            data: byPout.map((p) => p.conversion_rate_pct),
+            backgroundColor: ["rgba(44, 42, 41, 0.85)", "rgba(44, 42, 41, 0.55)", "rgba(44, 42, 41, 0.35)"],
+            borderRadius: 6,
+          },
+        ],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            labels: { color: "#2C2A29", font: { family: "Plus Jakarta Sans", size: 11, weight: "600" }, boxWidth: 12 },
+          },
+          tooltip: {
+            ...ANALYTICS_TOOLTIP_STYLE,
+            callbacks: {
+              afterBody: (items) => {
+                const idx = items[0]?.dataIndex;
+                const seg = idx != null ? byPout[idx] : null;
+                return seg ? `Segment Volume: ${seg.count.toLocaleString()} contacts` : "";
+              },
+              label: (ctx) => `${ctx.dataset.label}: ${Number(ctx.parsed.y).toFixed(2)}%`,
+            },
+          },
+        },
+        scales: {
+          x: {
+            ticks: { color: "#2C2A29", font: { family: "Plus Jakarta Sans", size: 11, weight: "600" } },
+            grid: { display: false },
+          },
+          y: {
+            beginAtZero: true,
+            max: 100,
+            ticks: {
+              color: "#716B64",
+              font: { family: "JetBrains Mono", size: 10 },
+              callback: (v) => `${v}%`,
+            },
+            grid: { color: "#DCD5CD" },
+          },
+        },
+      },
+    });
+    return;
+  }
+
+  const isPolar = mode === "polarArea";
+  poutcomeChartInst = new window.Chart(canvas.getContext("2d"), {
+    type: isPolar ? "polarArea" : "doughnut",
+    data: {
+      labels: byPout.map((p) => p.label),
+      datasets: [
+        {
+          label: "Prioritization Rate (%)",
+          data: byPout.map((p) => p.prioritize_rate_pct),
+          backgroundColor: isPolar ? warmRadialColors : warmColors,
+          borderColor: "#FAF8F5",
+          borderWidth: 2,
+        },
+      ],
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      cutout: isPolar ? undefined : "58%",
+      scales: isPolar
+        ? {
+            r: {
+              beginAtZero: true,
+              max: 100,
+              ticks: {
+                color: "#716B64",
+                backdropColor: "transparent",
+                font: { family: "JetBrains Mono", size: 10 },
+                callback: (v) => `${v}%`,
+              },
+              grid: { color: "#DCD5CD" },
+              angleLines: { color: "#DCD5CD" },
+            },
+          }
+        : undefined,
+      plugins: {
+        legend: {
+          position: "bottom",
+          labels: { color: "#2C2A29", font: { family: "Plus Jakarta Sans", size: 11, weight: "600" }, boxWidth: 12, padding: 14 },
+        },
+        tooltip: {
+          ...ANALYTICS_TOOLTIP_STYLE,
+          callbacks: {
+            label: (ctx) => {
+              const seg = byPout[ctx.dataIndex];
+              if (!seg) return "";
+              return [
+                `Prioritization Rate: ${seg.prioritize_rate_pct.toFixed(2)}%`,
+                `Historical Conversion: ${seg.conversion_rate_pct.toFixed(2)}%`,
+                `Segment Volume: ${seg.count.toLocaleString()} contacts`,
+              ];
+            },
+          },
+        },
+      },
+    },
+  });
+}
+
+function renderScoreDistChart(data) {
+  if (typeof window.Chart !== "function") return;
+  const buckets = Array.isArray(data.probability_buckets) ? data.probability_buckets : [];
+  const mode = analyticsChartTypes.scoreDist || "bar";
+  const canvas = document.getElementById("analyticsScoreDistChart");
+  if (scoreDistChartInst) {
+    scoreDistChartInst.destroy();
+    scoreDistChartInst = null;
+  }
+
+  const isLineOrArea = mode === "line" || mode === "area";
+  const isArea = mode === "area";
+
+  const datasets = isLineOrArea
+    ? [
+        {
+          label: "Standard Follow-Up (< Cutoff)",
+          data: buckets.map((b) => b.below_threshold_count),
+          borderColor: "#674832",
+          backgroundColor: isArea ? "rgba(185, 154, 112, 0.35)" : "transparent",
+          pointBackgroundColor: "#674832",
+          pointBorderColor: "#FAF8F5",
+          pointBorderWidth: 1.5,
+          pointRadius: 4,
+          borderWidth: 2.2,
+          tension: 0.32,
+          fill: isArea,
+        },
+        {
+          label: "Prioritize Call (>= Cutoff)",
+          data: buckets.map((b) => b.above_threshold_count),
+          borderColor: "#B85D3B",
+          backgroundColor: isArea ? "rgba(184, 93, 59, 0.28)" : "transparent",
+          pointBackgroundColor: "#B85D3B",
+          pointBorderColor: "#FAF8F5",
+          pointBorderWidth: 1.5,
+          pointRadius: 4,
+          borderWidth: 2.5,
+          tension: 0.32,
+          fill: isArea,
+        },
+      ]
+    : [
+        {
+          label: "Standard Follow-Up (< Cutoff)",
+          data: buckets.map((b) => b.below_threshold_count),
+          backgroundColor: "#C9C2BA",
+          borderColor: "#B99A70",
+          borderWidth: 1,
+          borderRadius: 4,
+        },
+        {
+          label: "Prioritize Call (>= Cutoff)",
+          data: buckets.map((b) => b.above_threshold_count),
+          backgroundColor: "#B85D3B",
+          borderColor: "#A65330",
+          borderWidth: 1,
+          borderRadius: 4,
+        },
+      ];
+
+  scoreDistChartInst = new window.Chart(canvas.getContext("2d"), {
+    type: isLineOrArea ? "line" : "bar",
+    data: {
+      labels: buckets.map((b) => b.bucket),
+      datasets,
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: isLineOrArea ? { mode: "index", intersect: false } : undefined,
+      plugins: {
+        legend: {
+          labels: { color: "#2C2A29", font: { family: "Plus Jakarta Sans", size: 11, weight: "600" }, boxWidth: 12 },
+        },
+        tooltip: {
+          ...ANALYTICS_TOOLTIP_STYLE,
+          callbacks: {
+            afterBody: (items) => {
+              const idx = items[0]?.dataIndex;
+              const b = idx != null ? buckets[idx] : null;
+              return b ? `Bin Total: ${b.count.toLocaleString()} leads` : "";
+            },
+            label: (ctx) => `${ctx.dataset.label}: ${Number(ctx.parsed.y).toLocaleString()} leads`,
+          },
+        },
+      },
+      scales: {
+        x: {
+          stacked: !isLineOrArea,
+          ticks: { color: "#2C2A29", font: { family: "JetBrains Mono", size: 10 } },
+          grid: { display: false },
+        },
+        y: {
+          stacked: !isLineOrArea,
+          beginAtZero: true,
+          ticks: { color: "#716B64", font: { family: "JetBrains Mono", size: 10 } },
+          grid: { color: "#DCD5CD" },
+        },
+      },
+    },
+  });
 }
 
 /* ==========================================================================
