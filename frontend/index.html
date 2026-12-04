@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BankPropensity AI | Campaign Intelligence Engine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Ambient background glow elements -->
+  <div class="ambient-glow glow-top-left"></div>
+  <div class="ambient-glow glow-top-right"></div>
+  <div class="ambient-glow glow-center"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="top-nav">
+    <div class="nav-wrapper">
+      <div class="brand-group">
+        <div class="brand-icon-box">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 21h18"/>
+            <path d="M3 10h18"/>
+            <path d="M5 10v11"/>
+            <path d="M19 10v11"/>
+            <path d="M9 10v11"/>
+            <path d="M15 10v11"/>
+            <path d="M12 2l10 5H2l10-5z"/>
+          </svg>
+        </div>
+        <div class="brand-text-block">
+          <h1 class="brand-title">BankPropensity <span class="brand-title-accent">AI</span></h1>
+          <span class="brand-subtitle">Campaign Intelligence Engine</span>
+        </div>
+      </div>
+
+      <div class="nav-controls">
+        <div class="status-pill" id="apiStatusPill">
+          <span class="status-dot-pulse">●</span>
+          <span class="status-text" id="statusText">API Connected</span>
+        </div>
+        <div class="threshold-badge" id="thresholdBadge">
+          Threshold: <span id="thresholdVal">19.95%</span>
+        </div>
+        <button class="settings-btn" id="settingsBtn" title="API & System Settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main View Container -->
+  <main class="page-container">
+    
+    <!-- Hero Banner Section -->
+    <section class="hero-banner">
+      <!-- 3D Vector Bank & Growth Illustration -->
+      <div class="hero-illustration">
+        <svg class="bank-vector-svg" viewBox="0 0 220 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bankGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#93c5fd"/>
+              <stop offset="50%" stop-color="#60a5fa"/>
+              <stop offset="100%" stop-color="#2563eb"/>
+            </linearGradient>
+            <linearGradient id="roofGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#bfdbfe"/>
+              <stop offset="100%" stop-color="#3b82f6"/>
+            </linearGradient>
+            <linearGradient id="arrowGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#0284c7"/>
+              <stop offset="50%" stop-color="#38bdf8"/>
+              <stop offset="100%" stop-color="#38bdf8"/>
+            </linearGradient>
+            <linearGradient id="barGrad1" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#38bdf8"/>
+              <stop offset="100%" stop-color="#1e3a8a"/>
+            </linearGradient>
+            <linearGradient id="barGrad2" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#60a5fa"/>
+              <stop offset="100%" stop-color="#1d4ed8"/>
+            </linearGradient>
+            <linearGradient id="barGrad3" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#93c5fd"/>
+              <stop offset="100%" stop-color="#2563eb"/>
+            </linearGradient>
+            <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="8" result="blur"/>
+              <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+            </filter>
+            <filter id="badgeGlow" x="-30%" y="-30%" width="160%" height="160%">
+              <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1d4ed8" flood-opacity="0.6"/>
+            </filter>
+          </defs>
+
+          <!-- Ambient soft light circle behind bank -->
+          <circle cx="100" cy="80" r="55" fill="#3b82f6" fill-opacity="0.18" filter="url(#softGlow)"/>
+
+          <!-- 3D Bar Charts -->
+          <rect x="148" y="85" width="14" height="45" rx="3" fill="url(#barGrad1)"/>
+          <rect x="168" y="65" width="14" height="65" rx="3" fill="url(#barGrad2)"/>
+          <rect x="188" y="42" width="14" height="88" rx="3" fill="url(#barGrad3)"/>
+
+          <!-- Curved Arrow Rising -->
+          <path d="M 60 120 C 105 110, 145 75, 195 32" stroke="url(#arrowGrad)" stroke-width="5" stroke-linecap="round" fill="none"/>
+          <polygon points="192,24 205,30 198,42" fill="#38bdf8"/>
+
+          <!-- Bank Building Platform / Base Steps -->
+          <path d="M 22 134 L 132 134 L 128 140 L 26 140 Z" fill="#1e3a8a"/>
+          <rect x="25" y="128" width="104" height="6" rx="1.5" fill="#3b82f6"/>
+          <rect x="30" y="123" width="94" height="5" rx="1" fill="#60a5fa"/>
+
+          <!-- 4 Classical Pillars -->
+          <!-- Pillar 1 -->
+          <rect x="36" y="72" width="12" height="51" rx="2" fill="url(#bankGrad)"/>
+          <!-- Pillar 2 -->
+          <rect x="58" y="72" width="12" height="51" rx="2" fill="url(#bankGrad)"/>
+          <!-- Pillar 3 -->
+          <rect x="84" y="72" width="12" height="51" rx="2" fill="url(#bankGrad)"/>
+          <!-- Pillar 4 -->
+          <rect x="106" y="72" width="12" height="51" rx="2" fill="url(#bankGrad)"/>
+
+          <!-- Entablature / Architrave over pillars -->
+          <rect x="31" y="66" width="92" height="6" rx="1.5" fill="#93c5fd"/>
+
+          <!-- Triangular Pediment Roof -->
+          <polygon points="77,34 26,66 128,66" fill="url(#roofGrad)"/>
+          <polygon points="77,41 38,64 116,64" fill="#1e40af" fill-opacity="0.35"/>
+          <circle cx="77" cy="54" r="4.5" fill="#dbeafe"/>
+
+          <!-- Floating Customer Team Badge -->
+          <g filter="url(#badgeGlow)">
+            <circle cx="120" cy="120" r="18" fill="url(#bankGrad)"/>
+            <circle cx="120" cy="120" r="17" stroke="#ffffff" stroke-width="1.5" stroke-opacity="0.4"/>
+            <!-- 3 Users icon -->
+            <path d="M120 118a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-4.5 9c0-2.5 3-3.8 4.5-3.8s4.5 1.3 4.5 3.8h-9zm-4.5-9a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zm-3 8.5c0-1.8 2-2.8 3.5-3.1v1.1c-1 0-2.3.8-2.3 2h-1.2zm15-8.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zm.7 6.5c1.5.3 3.5 1.3 3.5 3.1h-1.2c0-1.2-1.3-2-2.3-2v-1.1z" fill="#ffffff"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Center Title & Subtitle -->
+      <div class="hero-center-content">
+        <h2 class="hero-title">
+          Customer Subscription<br>
+          Propensity &amp; <span class="text-gradient-purple">Prioritization</span>
+        </h2>
+        <p class="hero-description">
+          Optimize telemarketing outreach with machine-learning-driven conversion probability scoring calibrated at the cost-optimal decision threshold.
+        </p>
+      </div>
+
+      <!-- Right 3 Metric Cards -->
+      <div class="hero-metric-cards">
+        <!-- Metric Card 1: Production Model -->
+        <div class="metric-card">
+          <div class="metric-icon-box icon-box-blue">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 3v18h18"/>
+              <path d="M18 17l-5-5-3 3-4-4"/>
+            </svg>
+          </div>
+          <span class="metric-label">Production Model</span>
+          <div class="metric-val text-model">
+            GradientBoosting<span class="sub-val">Classifier</span>
+          </div>
+        </div>
+
+        <!-- Metric Card 2: Optimal Threshold -->
+        <div class="metric-card">
+          <div class="metric-icon-box icon-box-purple">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <circle cx="12" cy="12" r="6"/>
+              <circle cx="12" cy="12" r="2"/>
+            </svg>
+          </div>
+          <span class="metric-label">Optimal Threshold</span>
+          <div class="metric-val text-purple" id="heroThresholdVal">19.95%</div>
+        </div>
+
+        <!-- Metric Card 3: Lead Recall Gain -->
+        <div class="metric-card">
+          <div class="metric-icon-box icon-box-green">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+              <polyline points="17 6 23 6 23 12"/>
+            </svg>
+          </div>
+          <span class="metric-label">Lead Recall Gain</span>
+          <div class="metric-val text-green">+153% vs 0.50</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <div class="nav-tabs-wrapper">
+      <button class="nav-tab-btn active" id="tabSingleBtn" data-target="singleTab">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+          <circle cx="12" cy="7" r="4"/>
+        </svg>
+        <span>Single Customer Scoring</span>
+      </button>
+
+      <button class="nav-tab-btn" id="tabBulkBtn" data-target="bulkTab">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+          <line x1="16" y1="13" x2="8" y2="13"/>
+          <line x1="16" y1="17" x2="8" y2="17"/>
+        </svg>
+        <span>Bulk Campaign Scoring &amp; Prioritization</span>
+      </button>
+
+      <button class="nav-tab-btn" id="tabDbBtn" data-target="dbTab">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <ellipse cx="12" cy="5" rx="9" ry="3"/>
+          <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/>
+          <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+        </svg>
+        <span>Saved Records (MySQL)</span>
+      </button>
+    </div>
+
+    <!-- TAB 1: Single Customer Scoring View -->
+    <div class="tab-view active" id="singleTab">
+      <div class="dual-panel-layout">
+        
+        <!-- LEFT PANEL: Customer Profile & Economic Context Form -->
+        <div class="glass-panel form-card">
+          <!-- Panel Header -->
+          <div class="panel-top-bar">
+            <div class="panel-avatar-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+              </svg>
+            </div>
+            <div class="panel-header-copy">
+              <h3 class="panel-main-title">Customer &amp; Campaign Profile</h3>
+              <p class="panel-main-subtitle">Enter individual attributes or load an automated scenario preset.</p>
+            </div>
+          </div>
+
+          <!-- Presets Bar -->
+          <div class="presets-row">
+            <span class="presets-label">Presets:</span>
+            <button type="button" class="preset-pill active" id="btnPresetHigh" data-preset="high">High Propensity</button>
+            <button type="button" class="preset-pill" id="btnPresetLow" data-preset="low">Low Propensity</button>
+            <button type="button" class="preset-pill" id="btnPresetAvg" data-preset="average">Average Lead</button>
+          </div>
+
+          <!-- Section 1 Badge -->
+          <div class="form-section-badge">
+            <span class="badge-num">1</span>
+            <span class="badge-title">Demographics &amp; Financial Profile</span>
+          </div>
+
+          <!-- Form Fields Grid (3 Columns x 2 Rows) -->
+          <form id="propensityForm" novalidate>
+            <div class="fields-grid-3x2">
+              
+              <!-- 1. Age -->
+              <div class="field-item">
+                <label for="ageInput" class="field-label">
+                  <svg class="field-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                    <line x1="16" y1="2" x2="16" y2="6"/>
+                    <line x1="8" y1="2" x2="8" y2="6"/>
+                    <line x1="3" y1="10" x2="21" y2="10"/>
+                  </svg>
+                  <span>Age (Years) <span class="asterisk">*</span></span>
+                </label>
+                <div class="input-container">
+                  <input type="number" id="ageInput" name="age" min="18" max="100" value="35" required>
+                </div>
+                <span class="field-help">Valid: 18 – 100</span>
+              </div>
+
+              <!-- 2. Job Occupation -->
+              <div class="field-item">
+                <label for="jobSelect" class="field-label">
+                  <svg class="field-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+                  </svg>
+                  <span>Job Occupation <span class="asterisk">*</span></span>
+                </label>
+                <div class="select-container">
+                  <select id="jobSelect" name="job" required>
+                    <option value="technician" selected>Technician</option>
+                    <option value="admin.">Admin / Clerical</option>
+                    <option value="blue-collar">Blue-Collar</option>
+                    <option value="entrepreneur">Entrepreneur</option>
+                    <option value="housemaid">Housemaid</option>
+                    <option value="management">Management</option>
+                    <option value="retired">Retired</option>
+                    <option value="self-employed">Self-Employed</option>
+                    <option value="services">Services</option>
+                    <option value="student">Student</option>
+                    <option value="unemployed">Unemployed</option>
+                    <option value="unknown">Unknown</option>
+                  </select>
+                  <span class="select-chevron">▾</span>
+                </div>
+              </div>
+
+              <!-- 3. Marital Status -->
+              <div class="field-item">
+                <label for="maritalSelect" class="field-label">
+                  <svg class="field-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="9" cy="12" r="5"/>
+                    <circle cx="15" cy="12" r="5"/>
+                  </svg>
+                  <span>Marital Status <span class="asterisk">*</span></span>
+                  <span class="low-impact-badge" title="This feature has &lt;0.1% importance in the trained model — changing it will not visibly affect the prediction score.">low impact</span>
+                </label>
+                <div class="select-container">
+                  <select id="maritalSelect" name="marital" required>
+                    <option value="married" selected>Married</option>
+                    <option value="single">Single</option>
+                    <option value="divorced">Divorced / Widowed</option>
+                    <option value="unknown">Unknown</option>
+                  </select>
+                  <span class="select-chevron">▾</span>
+                </div>
+              </div>
+
+              <!-- 4. Education Level -->
+              <div class="field-item">
+                <label for="educationSelect" class="field-label">
+                  <svg class="field-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                    <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                  </svg>
+                  <span>Education Level <span class="asterisk">*</span></span>
+                </label>
+                <div class="select-container">
+                  <select id="educationSelect" name="education" required>
+                    <option value="university.degree" selected>Undergraduate Degree</option>
+                    <option value="high.school">High School</option>
+                    <option value="basic.9y">Basic 9 Years</option>
+                    <option value="basic.6y">Basic 6 Years</option>
+                    <option value="basic.4y">Basic 4 Years</option>
+                    <option value="professional.course">Professional Course</option>
+                    <option value="illiterate">Illiterate</option>
+                    <option value="unknown">Unknown</option>
+                  </select>
+                  <span class="select-chevron">▾</span>
+                </div>
+              </div>
+
+              <!-- 5. Credit in Default -->
+              <div class="field-item">
+                <label for="defaultSelect" class="field-label">
+                  <svg class="field-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+                    <line x1="1" y1="10" x2="23" y2="10"/>
+                  </svg>
+                  <span>Credit in Default? <span class="asterisk">*</span></span>
+                </label>
+                <div class="select-container">
+                  <select id="defaultSelect" name="default" required>
+                    <option value="no" selected>No</option>
+                    <option value="yes">Yes</option>
+                    <option value="unknown">Unknown</option>
+                  </select>
+                  <span class="select-chevron">▾</span>
+                </div>
+              </div>
+
+              <!-- 6. Housing Loan -->
+              <div class="field-item">
+                <label for="housingSelect" class="field-label">
+                  <svg class="field-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                    <polyline points="9 22 9 12 15 12 15 22"/>
+                  </svg>
+                  <span>Housing Loan? <span class="asterisk">*</span></span>
+                </label>
+                <div class="select-container">
+                  <select id="housingSelect" name="housing" required>
+                    <option value="yes" selected>Yes</option>
+                    <option value="no">No</option>
+                    <option value="unknown">Unknown</option>
+                  </select>
+                  <span class="select-chevron">▾</span>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Optional Collapsible Drawer for Per-Customer Contact & Campaign History -->
+            <div class="advanced-collapsible" id="advancedDrawer">
+              <button type="button" class="drawer-toggle-btn" id="drawerToggleBtn">
+                <span class="drawer-icon">⚙</span>
+                <span>Campaign &amp; Contact Details</span>
+                <span class="drawer-arrow" id="drawerArrow">▾</span>
+              </button>
+              
+              <div class="drawer-content hidden" id="drawerContent">
+                <div class="fields-grid-3x2">
+                  <div class="field-item">
+                    <label class="field-label" for="loanSelect">Personal Loan?</label>
+                    <div class="select-container">
+                      <select id="loanSelect" name="loan">
+                        <option value="no" selected>No</option>
+                        <option value="yes">Yes</option>
+                        <option value="unknown">Unknown</option>
+                      </select>
+                      <span class="select-chevron">▾</span>
+                    </div>
+                  </div>
+                  <div class="field-item">
+                    <label class="field-label" for="contactSelect">Contact Channel</label>
+                    <div class="select-container">
+                      <select id="contactSelect" name="contact">
+                        <option value="cellular" selected>Cellular</option>
+                        <option value="telephone">Telephone</option>
+                      </select>
+                      <span class="select-chevron">▾</span>
+                    </div>
+                  </div>
+                  <div class="field-item">
+                    <label class="field-label" for="monthSelect">Contact Month</label>
+                    <div class="select-container">
+                      <select id="monthSelect" name="month">
+                        <option value="mar" selected>March</option>
+                        <option value="may">May</option>
+                        <option value="jun">June</option>
+                        <option value="jul">July</option>
+                        <option value="aug">August</option>
+                        <option value="sep">September</option>
+                        <option value="oct">October</option>
+                        <option value="nov">November</option>
+                        <option value="dec">December</option>
+                        <option value="apr">April</option>
+                      </select>
+                      <span class="select-chevron">▾</span>
+                    </div>
+                  </div>
+                  <div class="field-item">
+                    <label class="field-label" for="daySelect">Day of Week</label>
+                    <div class="select-container">
+                      <select id="daySelect" name="day_of_week">
+                        <option value="thu" selected>Thursday</option>
+                        <option value="mon">Monday</option>
+                        <option value="tue">Tuesday</option>
+                        <option value="wed">Wednesday</option>
+                        <option value="fri">Friday</option>
+                      </select>
+                      <span class="select-chevron">▾</span>
+                    </div>
+                  </div>
+                  <div class="field-item">
+                    <label class="field-label" for="pdaysInput">Days Since Prior Contact (pdays)</label>
+                    <div class="input-container">
+                      <input type="number" id="pdaysInput" name="pdays" value="3">
+                    </div>
+                  </div>
+                  <div class="field-item">
+                    <label class="field-label" for="previousInput">Prior Contacts Count</label>
+                    <div class="input-container">
+                      <input type="number" id="previousInput" name="previous" value="2">
+                    </div>
+                  </div>
+                  <div class="field-item">
+                    <label class="field-label" for="poutcomeSelect">Prior Outcome</label>
+                    <div class="select-container">
+                      <select id="poutcomeSelect" name="poutcome">
+                        <option value="success" selected>Success</option>
+                        <option value="failure">Failure</option>
+                        <option value="nonexistent">Nonexistent</option>
+                      </select>
+                      <span class="select-chevron">▾</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Distinct Collapsible Card: Market & Economic Context (Global Defaults) -->
+            <div class="macro-context-card" id="macroContextCard">
+              <div class="macro-card-header">
+                <div class="macro-title-group">
+                  <div class="macro-icon-badge" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10"/>
+                      <line x1="2" y1="12" x2="22" y2="12"/>
+                      <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="macro-title-row">
+                      <span class="macro-title">Market &amp; Economic Context (Global Defaults)</span>
+                      <span class="macro-status-badge" id="macroStatusBadge">Low-Rate / Recession</span>
+                    </div>
+                    <p class="macro-subtitle">Applies baseline macroeconomic rates across predictions. Select a regime or expand to edit.</p>
+                  </div>
+                </div>
+
+                <button type="button" class="macro-toggle-btn" id="macroToggleBtn" aria-expanded="false">
+                  <span id="macroToggleText">Edit Values</span>
+                  <span class="drawer-arrow" id="macroArrow">▾</span>
+                </button>
+              </div>
+
+              <div class="macro-presets-row">
+                <span class="macro-presets-label">Regime:</span>
+                <button type="button" class="macro-preset-pill active" id="btnMacroRecession" data-macro="recession">Low-Rate / Recession</button>
+                <button type="button" class="macro-preset-pill" id="btnMacroStable" data-macro="stable">Stable Market</button>
+                <button type="button" class="macro-preset-pill" id="btnMacroBoom" data-macro="boom">High-Rate Boom</button>
+              </div>
+
+              <div class="macro-drawer-content hidden" id="macroDrawerContent">
+                <div class="fields-grid-3x2 macro-fields-grid">
+                  <div class="field-item">
+                    <label class="field-label" for="empVarInput" title="Quarterly employment variation rate indicator (emp.var.rate)">Employment Variation Rate (%)</label>
+                    <div class="input-container">
+                      <input type="text" inputmode="decimal" pattern="-?[0-9]+([.,][0-9]+)?" id="empVarInput" name="emp.var.rate" value="-1.8" required>
+                    </div>
+                  </div>
+                  <div class="field-item">
+                    <label class="field-label" for="consPriceInput" title="Monthly consumer price index (cons.price.idx)">Consumer Price Index (CPI)</label>
+                    <div class="input-container">
+                      <input type="text" inputmode="decimal" pattern="-?[0-9]+([.,][0-9]+)?" id="consPriceInput" name="cons.price.idx" value="92.893" required>
+                    </div>
+                  </div>
+                  <div class="field-item">
+                    <label class="field-label" for="consConfInput" title="Monthly consumer confidence index (cons.conf.idx)">Consumer Confidence Index</label>
+                    <div class="input-container">
+                      <input type="text" inputmode="decimal" pattern="-?[0-9]+([.,][0-9]+)?" id="consConfInput" name="cons.conf.idx" value="-46.2" required>
+                    </div>
+                  </div>
+                  <div class="field-item">
+                    <label class="field-label" for="euriborInput" title="Daily Euribor 3-month interest rate (euribor3m)">Euribor 3-Month Rate (%)</label>
+                    <div class="input-container">
+                      <input type="text" inputmode="decimal" pattern="-?[0-9]+([.,][0-9]+)?" id="euriborInput" name="euribor3m" value="1.299" required>
+                    </div>
+                  </div>
+                  <div class="field-item">
+                    <label class="field-label" for="nrEmployedInput" title="Quarterly number of employees index in thousands (nr.employed)">Total Employed Index (k)</label>
+                    <div class="input-container">
+                      <input type="text" inputmode="decimal" pattern="-?[0-9]+([.,][0-9]+)?" id="nrEmployedInput" name="nr.employed" value="5099.1" required>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Submit Run Prediction Button -->
+            <div class="form-action-row">
+              <button type="submit" class="btn-run-prediction" id="btnRunPrediction">
+                <span class="btn-glow-sparkle">✨</span>
+                <span class="btn-main-text">Run Prediction</span>
+                <span class="btn-arrow">&gt;</span>
+              </button>
+            </div>
+          </form>
+
+        </div>
+
+        <!-- RIGHT PANEL: Prediction & Decision Verdict -->
+        <div class="glass-panel verdict-card">
+          
+          <!-- Panel Header -->
+          <div class="verdict-header">
+            <div class="verdict-icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="20" x2="18" y2="10"/>
+                <line x1="12" y1="20" x2="12" y2="4"/>
+                <line x1="6" y1="20" x2="6" y2="14"/>
+              </svg>
+            </div>
+            <h3 class="verdict-title">Prediction &amp; Decision Verdict</h3>
+          </div>
+
+          <!-- Semi-Circular Arc Gauge Container -->
+          <div class="gauge-center-wrapper">
+            <div class="gauge-container">
+              <svg class="gauge-svg" viewBox="0 0 260 150">
+                <defs>
+                  <!-- Gradient for High Propensity (Green to Cyan to Blue) -->
+                  <linearGradient id="gaugeGreenGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#10b981"/>
+                    <stop offset="55%" stop-color="#06b6d4"/>
+                    <stop offset="100%" stop-color="#38bdf8"/>
+                  </linearGradient>
+                  <!-- Gradient for Low Propensity (Amber to Red) -->
+                  <linearGradient id="gaugeAmberGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#f59e0b"/>
+                    <stop offset="100%" stop-color="#ef4444"/>
+                  </linearGradient>
+                </defs>
+
+                <!-- Gauge Track Arc (Semi-circle) -->
+                <path class="gauge-track" d="M 35 130 A 95 95 0 0 1 225 130" fill="none" stroke-width="18" stroke-linecap="round"/>
+
+                <!-- Dynamic Gauge Progress Arc -->
+                <path class="gauge-fill" id="gaugeProgressArc" d="M 35 130 A 95 95 0 0 1 225 130" fill="none" stroke="url(#gaugeGreenGrad)" stroke-width="18" stroke-linecap="round" stroke-dasharray="298.45" stroke-dashoffset="298.45"/>
+              </svg>
+
+              <!-- Central Score & Badge Overlay -->
+              <div class="gauge-content-overlay">
+                <div class="gauge-percent-text" id="gaugePercentText">--%</div>
+                <div class="gauge-verdict-pill neutral" id="gaugeVerdictPill">
+                  <span id="gaugePillText">Ready to Score</span>
+                  <span class="pill-check" id="gaugePillIcon"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Alert / Status Card -->
+          <div class="verdict-alert-card" id="verdictAlertCard">
+            <div class="alert-icon-circle" id="alertIconCircle">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            </div>
+            <div class="alert-text-group">
+              <h4 class="alert-title" id="alertTitle">Awaiting Customer Inputs</h4>
+              <p class="alert-desc" id="alertDesc">Configure customer features on the left and click "Run Prediction" to evaluate conversion probability.</p>
+            </div>
+          </div>
+
+          <!-- Decorative Wave Graphic at Bottom Right -->
+          <div class="bottom-wave-graphic">
+            <svg viewBox="0 0 240 60" fill="none" preserveAspectRatio="none">
+              <path d="M0 35 C 40 20, 80 50, 120 30 C 160 10, 200 45, 240 25" stroke="#38bdf8" stroke-width="1.5" stroke-opacity="0.25"/>
+              <path d="M0 45 C 50 30, 90 55, 140 38 C 180 20, 210 50, 240 35" stroke="#818cf8" stroke-width="1.2" stroke-opacity="0.2"/>
+              <path d="M0 55 C 60 40, 110 58, 160 45 C 200 35, 220 52, 240 45" stroke="#60a5fa" stroke-width="1" stroke-opacity="0.15"/>
+            </svg>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+    <!-- TAB 2: Bulk Campaign Scoring View -->
+    <div class="tab-view" id="bulkTab">
+      <div class="bulk-layout">
+        
+        <div class="glass-panel bulk-card">
+          <div class="panel-top-bar">
+            <div class="panel-avatar-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+              </svg>
+            </div>
+            <div class="panel-header-copy">
+              <h3 class="panel-main-title">Bulk Campaign Scoring &amp; Lead Prioritization</h3>
+              <p class="panel-main-subtitle">Upload customer campaign CSVs (supports comma and semicolon delimiters) to score and prioritize calls.</p>
+            </div>
+          </div>
+
+          <div class="bulk-subgrid">
+            <!-- Dropzone -->
+            <div class="dropzone-box" id="csvDropzone">
+              <input type="file" id="bulkFileInput" accept=".csv" class="hidden-file-input">
+              <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="1.5">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+              <p class="dropzone-text">Drag &amp; drop campaign CSV here or <span class="browse-link">browse files</span></p>
+              <span class="dropzone-hint">Supports standard CSV with bank campaign features</span>
+              
+              <div class="selected-file-chip hidden" id="fileChip">
+                <span id="chipFileName">dataset.csv</span>
+                <span id="chipFileSize">0 KB</span>
+                <button type="button" id="btnRemoveFile" class="btn-chip-remove">&times;</button>
+              </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="capacity-box">
+              <div class="bulk-button-stack" style="margin-top:0;">
+                <button type="button" class="btn-run-prediction" id="btnScoreAll">
+                  <span>&#10024;</span>
+                  <span>Score &amp; Analyze All Leads</span>
+                </button>
+              </div>
+
+              <div class="sample-download-row" style="margin-top:1rem;">
+                <span>Test with sample file:</span>
+                <a href="sample_bulk_test.csv" download class="sample-link">Download 50-Customer CSV</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RESULTS PANEL (hidden until scored) -->
+        <div class="glass-panel bulk-results-panel hidden" id="bulkResultsPanel">
+          
+          <!-- KPI Summary Strip -->
+          <div class="kpi-strip" id="bulkKpiStrip">
+            <div class="kpi-card">
+              <span class="kpi-label">Total Leads Scored</span>
+              <strong class="kpi-val" id="kpiTotal">--</strong>
+            </div>
+            <div class="kpi-card kpi-card-green">
+              <span class="kpi-label">High Propensity Leads</span>
+              <strong class="kpi-val kpi-val-green" id="kpiHighProp">--</strong>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Conversion Rate</span>
+              <strong class="kpi-val kpi-val-cyan" id="kpiConvRate">--</strong>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Avg Propensity</span>
+              <strong class="kpi-val" id="kpiAvgProp">--</strong>
+            </div>
+          </div>
+
+          <!-- Sort & Filter Controls -->
+          <div class="results-controls">
+            <div class="sort-filter-group">
+              <span class="ctrl-label">Sort:</span>
+              <button class="sort-pill active" id="sortPriorityBtn" data-sort="priority">
+                Priority Order (Highest Propensity)
+              </button>
+              <button class="sort-pill" id="sortInsertionBtn" data-sort="insertion">
+                Insertion Order (Original CSV Row)
+              </button>
+            </div>
+            <div class="sort-filter-group">
+              <span class="ctrl-label">Filter:</span>
+              <button class="sort-pill active" id="filterAllBtn" data-filter="all">All Leads</button>
+              <button class="sort-pill" id="filterPriorityOnlyBtn" data-filter="priority">Prioritize Call Only</button>
+            </div>
+          </div>
+
+          <!-- Scrollable Results Table -->
+          <div class="results-table-wrapper">
+            <table class="results-table" id="resultsTable">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Priority Rank</th>
+                  <th>Age</th>
+                  <th>Job</th>
+                  <th>Education</th>
+                  <th>Duration (s)</th>
+                  <th>Propensity Score</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="resultsTableBody">
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Bottom Action Bar -->
+          <div class="results-action-bar">
+            <span class="results-count-label" id="resultsCountLabel">Showing 0 leads</span>
+            <button class="btn-download-csv" id="btnDownloadResults">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              Download Results as CSV
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+    <!-- TAB 3: Saved Records (MySQL) -->
+    <div class="tab-view" id="dbTab">
+      <div class="db-layout">
+        <div class="glass-panel db-panel">
+          <div class="db-header-row">
+            <div class="panel-top-bar" style="margin-bottom:0;">
+              <div class="panel-avatar-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <ellipse cx="12" cy="5" rx="9" ry="3"/>
+                  <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/>
+                  <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+                </svg>
+              </div>
+              <div class="panel-header-copy">
+                <h3 class="panel-main-title">Saved Campaign Records (MySQL)</h3>
+                <p class="panel-main-subtitle">Persistent store for seeded historical records, single-customer predictions, and bulk CSV uploads.</p>
+              </div>
+            </div>
+
+            <div class="db-header-actions">
+              <span class="db-conn-badge" id="dbConnBadge">Checking DB…</span>
+              <button type="button" class="btn-refresh-db" id="btnRefreshDb">Refresh</button>
+            </div>
+          </div>
+
+          <div class="db-offline-banner hidden" id="dbOfflineBanner">
+            MySQL database is currently offline or unconfigured. Predictions continue to run via ML inference; update <code>.env</code> and ensure MySQL80 is running to inspect persisted records.
+          </div>
+
+          <!-- DB Summary KPI Strip -->
+          <div class="kpi-strip db-kpi-strip">
+            <div class="kpi-card">
+              <span class="kpi-label">Total Stored Customers</span>
+              <strong class="kpi-val" id="dbTotalCustomers">--</strong>
+            </div>
+            <div class="kpi-card kpi-card-green">
+              <span class="kpi-label">High Propensity Leads</span>
+              <strong class="kpi-val kpi-val-green" id="dbHighPropCount">--</strong>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Single UI / Bulk Uploads</span>
+              <strong class="kpi-val kpi-val-cyan" id="dbUiBulkCount">--</strong>
+              <span class="db-kpi-sub" id="dbUiBulkSub">Single: 0 • Bulk: 0</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Historical Seeded (CSV)</span>
+              <strong class="kpi-val" id="dbSeedCount">--</strong>
+            </div>
+          </div>
+
+          <!-- DB Filters -->
+          <div class="results-controls">
+            <div class="sort-filter-group">
+              <span class="ctrl-label">Source:</span>
+              <button type="button" class="sort-pill active db-src-pill" data-source="">All Sources</button>
+              <button type="button" class="sort-pill db-src-pill" data-source="single_ui">Single UI</button>
+              <button type="button" class="sort-pill db-src-pill" data-source="bulk_upload">Bulk Upload</button>
+              <button type="button" class="sort-pill db-src-pill" data-source="csv_seed">CSV Seed</button>
+            </div>
+            <div class="sort-filter-group">
+              <span class="ctrl-label">Verdict:</span>
+              <button type="button" class="sort-pill active db-prio-pill" data-prio="">All</button>
+              <button type="button" class="sort-pill db-prio-pill" data-prio="true">Prioritize Call</button>
+              <button type="button" class="sort-pill db-prio-pill" data-prio="false">Standard Follow-Up</button>
+            </div>
+          </div>
+
+          <!-- DB Table -->
+          <div class="results-table-wrapper">
+            <table class="results-table" id="dbTable">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Source</th>
+                  <th>Age</th>
+                  <th>Job</th>
+                  <th>Education</th>
+                  <th>Prior Outcome</th>
+                  <th>Propensity</th>
+                  <th>Verdict</th>
+                  <th>Actual (y)</th>
+                  <th>Created</th>
+                </tr>
+              </thead>
+              <tbody id="dbTableBody">
+              </tbody>
+            </table>
+          </div>
+
+          <!-- DB Pagination Bar -->
+          <div class="results-action-bar db-pagination-bar">
+            <span class="results-count-label" id="dbPageInfo">Showing 0 records</span>
+            <div class="db-pagination-controls">
+              <button type="button" class="btn-page" id="dbPrevBtn" disabled>Prev</button>
+              <span class="db-page-num" id="dbPageNum">Page 1 of 1</span>
+              <button type="button" class="btn-page" id="dbNextBtn" disabled>Next</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Settings Modal (Gear Icon) -->
+  <div class="modal-backdrop hidden" id="settingsModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">API &amp; System Settings</h3>
+        <button class="modal-close" id="modalCloseBtn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="field-item">
+          <label class="field-label" for="apiBaseInput">FastAPI Base URL</label>
+          <div class="input-container">
+            <input type="text" id="apiBaseInput" value="" placeholder="Same-origin relative (leave blank for ngrok)">
+          </div>
+          <span class="field-help">Target endpoint for health checks and inference predictions</span>
+        </div>
+
+        <div class="system-meta-list">
+          <div class="meta-row">
+            <span>Model Engine:</span>
+            <strong>GradientBoostingClassifier</strong>
+          </div>
+          <div class="meta-row">
+            <span>Calibrated Threshold:</span>
+            <strong id="metaThreshold">0.19946 (19.95%)</strong>
+          </div>
+          <div class="meta-row">
+            <span>Feature Dimension:</span>
+            <strong>19 features (63 encoded)</strong>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-run-prediction" id="btnSaveSettings">Save &amp; Reconnect</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification Toasts Container -->
+  <div class="toast-stack" id="toastStack"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
